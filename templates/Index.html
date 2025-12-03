@@ -5,61 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Integrated College Student Management System</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        .fade-in { animation: fadeIn 0.5s ease-in-out; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        .module-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
-        .form-floating > label { top: 0; left: 0; height: 100%; padding: 1rem 0.75rem; pointer-events: none; border: 1px solid transparent; transform-origin: 0 0; transition: opacity 0.1s ease-in-out, transform 0.1s ease-in-out; }
-        .form-floating > .form-control { height: calc(3.5rem + 2px); padding: 1rem 0.75rem; }
-        .form-floating > .form-control:not(:placeholder-shown) ~ label { opacity: 0.65; transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem); }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
 </head>
 <body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
     <div id="login-section" class="flex items-center justify-center min-h-screen p-6">
         <div class="bg-white rounded-lg shadow-xl p-8 max-w-md w-full fade-in">
             <div class="text-center mb-6">
-                <img src="{{ url_for('static', filename='images/846imguf_LogoGLBajaj.jpg') }}" alt="GL Bajaj Institute Logo" class="mx-auto mb-4 rounded-full border-2 border-blue-700" style="max-height:150px;">
+                <img src="{{ url_for('static', filename='images/846imguf_LogoGLBajaj.jpg') }}" alt="GL Bajaj Institute Logo" class="mx-auto mb-4 rounded-full border-2 border-blue-700 logo-entrance" style="max-height:150px;">
                 <h1 class="text-2xl font-bold text-indigo-600">College Student Management ERP</h1>
                 <p class="text-gray-600 mt-2">Secure Login Portal</p>
             </div>
             <form id="login-form" class="space-y-4">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Role</label>
-                    <select id="user-role" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
-                        <option>Select Role</option>
-                        <option value="admin">Admin</option>
+                <div class="form-floating">
+                    <select id="user-role" class="form-control form-select" required>
+                        <option value="">Select Role</option> <option value="admin">Admin</option>
                         <option value="professor">Professor</option>
                         <option value="student">Student</option>
                         <option value="parent">Parent</option>
                     </select>
+                    <label for="user-role">Role</label>
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Username</label>
-                    <input type="text" id="username" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter username">
+                <div class="form-floating">
+                    <input type="text" id="username" class="form-control" placeholder=" " required> <label for="username">Username</label>
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Password</label>
-                    <input type="password" id="password" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter password">
+                <div class="form-floating">
+                    <input type="password" id="password" class="form-control" placeholder=" " required>
+                    <label for="password">Password</label>
                 </div>
-                <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <button type="submit" class="w-full btn-primary">
                     Log In
                 </button>
             </form>
-            <p id="login-message" class="text-sm text-red-500 mt-4 hidden">Invalid credentials. Please try again.</p>
+            <p id="login-message" class="text-sm text-red-500 message-animate mt-4 hidden"></p>
         </div>
     </div>
 
-    <div id="dashboard" class="hidden">
-        <header class="bg-indigo-600 text-white shadow-md">
+     <div id="dashboard" class="hidden">
+        <header class="bg-indigo-700 text-white shadow-lg">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex justify-between items-center py-4">
-                    <div class="flex items-center">
-                        <img src="{{ url_for('static', filename='images/846imguf_LogoGLBajaj.jpg') }}"  alt="College logo depicting an academic shield with books, laurel wreaths, and a mortarboard in ivy green and gold tones" class="rounded-full mr-3.5">
-                        <h1 class="text-xl font-bold" style="font-size: 4rem; margin-left: 34px;">College ERP System</h1>
+                <div class="flex items-center justify-between py-4 relative">
+                    <div class="absolute left-0">
+                        <img src="{{ url_for('static', filename='images/846imguf_LogoGLBajaj.jpg') }}" alt="College Logo" class="h-16 w-16 rounded-full border-2 border-white">
                     </div>
-                    <button id="logout-btn" class="bg-white text-indigo-600 px-4 py-2 rounded-md hover:bg-indigo-50">
-                        Logout
-                    </button>
+                    
+                    <div class="flex-1 flex justify-center">
+                        <h1 class="text-3xl font-extrabold tracking-tight">
+                            College ERP System
+                        </h1>
+                    </div>
+                    
+                    <div class="absolute right-0">
+                        <button id="logout-btn" class="bg-white text-indigo-700 font-semibold py-2 px-6 rounded-full shadow-md hover:bg-indigo-100 transition-colors duration-200">
+                            Logout
+                        </button>
+                    </div>
                 </div>
             </div>
         </header>
@@ -79,25 +79,25 @@
             </aside>
 
             <main class="flex-1 p-6">
-                <div id="dashboard-content" class="content-section">
+                <div id="dashboard-content" class="content-section dashboard-initial-fade">
                     <h2 class="text-2xl font-bold mb-4">Dashboard Overview</h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        <div class="bg-white p-6 rounded-lg shadow-md module-card transition duration-300">
-                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4f97a634-6973-4f6e-9cdb-8787d21e9b15.png" alt="Illustration showing diverse college students with backpacks, textbooks, and graduation caps in a vibrant campus setting" class="w-full h-20 object-cover rounded mb-3">
+                        <div class="bg-white p-6 rounded-lg shadow-md module-card">
+                           <img src="{{ url_for('static', filename='images/Gemini_Generated_Image_kef2wkef2wkef2wk.png') }}" alt="A local image" class="w-full h-20 object-cover rounded mb-3">
                             <h3 class="font-semibold">Total Students</h3>
                             <p class="text-2xl font-bold text-indigo-600" id="total-students">0</p>
                         </div>
-                        <div class="bg-white p-6 rounded-lg shadow-md module-card transition duration-300">
+                        <div class="bg-white p-6 rounded-lg shadow-md module-card">
                             <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c19ea118-5a77-48cf-b285-3fe309d28ab7.png" alt="Digital calendar with present and absent checkmarks next to dates and times for tracking student attendance in lectures" class="w-full h-20 object-cover rounded mb-3">
                             <h3 class="font-semibold">Attendance Rate</h3>
                             <p class="text-2xl font-bold text-indigo-600" id="avg-attendance">0%</p>
                         </div>
-                        <div class="bg-white p-6 rounded-lg shadow-md module-card transition duration-300">
+                        <div class="bg-white p-6 rounded-lg shadow-md module-card">
                             <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/722af4b2-4914-48a1-9c2f-7bc46a2f57be.png" alt="Certificate of achievement with stars, grades listed, and academic honors displayed on a shelf with books" class="w-full h-20 object-cover rounded mb-3">
                             <h3 class="font-semibold">Avg Grades</h3>
                             <p class="text-2xl font-bold text-indigo-600" id="avg-grades">N/A</p>
                         </div>
-                        <div class="bg-white p-6 rounded-lg shadow-md module-card transition duration-300">
+                        <div class="bg-white p-6 rounded-lg shadow-md module-card">
                             <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/170e9e06-c245-43d7-a758-b43f67448d43.png" alt="Stack of money bills with dollar signs, calculator, and tuition fee receipts representing financial transactions" class="w-full h-20 object-cover rounded mb-3">
                             <h3 class="font-semibold">Pending Fees</h3>
                             <p class="text-2xl font-bold text-indigo-600" id="pending-fees">$0</p>
@@ -105,21 +105,21 @@
                     </div>
                 </div>
 
-                <div id="students-content" class="content-section hidden">
+                <div id="students-content" class="content-section dashboard-initial-fade hidden">
                     <h2 class="text-2xl font-bold mb-4">Student Admission & Management</h2>
                     <div class="bg-white rounded-lg shadow-md p-6 mb-6">
                         <h3 class="text-lg font-semibold mb-4" id="form-title">Admit New Student</h3>
                         <form id="add-student-form" class="space-y-4">
                             <div class="form-floating">
-                                <input type="text" class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="student-name" placeholder="Enter student name" required>
+                                <input type="text" class="form-control" id="student-name" placeholder=" " required>
                                 <label for="student-name">Full Name</label>
                             </div>
                             <div class="form-floating">
-                                <input type="date" class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="student-dob" required>
+                                <input type="date" class="form-control" id="student-dob" required>
                                 <label for="student-dob">Date of Birth</label>
                             </div>
                             <div class="form-floating">
-                                <select class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="student-year" required>
+                                <select class="form-control form-select" id="student-year" required>
                                     <option value="">Select Year</option>
                                     <option value="Year 1">Year 1 (Freshman)</option>
                                     <option value="Year 2">Year 2 (Sophmore)</option>
@@ -129,23 +129,23 @@
                                 <label for="student-year">Academic Year</label>
                             </div>
                             <div class="form-floating">
-                                <input type="text" class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="student-major" placeholder="Enter major" required>
+                                <input type="text" class="form-control" id="student-major" placeholder=" " required>
                                 <label for="student-major">Major</label>
                             </div>
                             <div class="form-floating">
-                                <input type="email" class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="student-email" placeholder="Enter email" required>
+                                <input type="email" class="form-control" id="student-email" placeholder=" " required>
                                 <label for="student-email">Email Address</label>
                             </div>
                             <div class="form-floating">
-                                <input type="tel" class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="student-phone" placeholder="Enter phone number">
+                                <input type="tel" class="form-control" id="student-phone" placeholder=" ">
                                 <label for="student-phone">Phone Number</label>
                             </div>
-                            <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" id="submit-btn">Admit Student</button>
-                            <button type="button" class="w-full bg-gray-600 text-white py-2 px-4 rounded-md hover:bg-gray-700 mt-2 hidden" id="cancel-edit-btn">Cancel Edit</button>
+                            <button type="submit" class="w-full btn-primary" id="submit-btn">Admit Student</button>
+                            <button type="button" class="w-full btn-primary bg-gray-600 hover:bg-gray-700 mt-2 hidden" id="cancel-edit-btn">Cancel Edit</button>
                         </form>
-                        <p id="add-student-message" class="text-sm text-green-600 mt-4 hidden">Student admitted successfully!</p>
+                        <p id="add-student-message" class="text-sm text-green-600 message-animate mt-4 hidden"></p>
                     </div>
-                    <button class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 mb-4" onclick="refreshStudents()">Refresh List</button>
+                    <button class="btn-primary mb-4" onclick="refreshStudents()">Refresh List</button>
                     <div id="students-list" class="bg-white rounded-lg shadow-md p-6">
                         <table class="w-full table-auto">
                             <thead>
@@ -160,19 +160,19 @@
                                 </tr>
                             </thead>
                             <tbody id="students-tbody">
-                                </tbody>
+                            </tbody>
                         </table>
                         <p id="no-students" class="text-gray-500 mt-4">No students admitted yet.</p>
                     </div>
                 </div>
 
-                <div id="attendance-content" class="content-section hidden">
+                <div id="attendance-content" class="content-section dashboard-initial-fade hidden">
                     <h2 class="text-2xl font-bold mb-4">Attendance Tracker</h2>
                     <div class="bg-white rounded-lg shadow-md p-6 mb-6">
                         <h3 class="text-lg font-semibold mb-4">Mark Attendance</h3>
                         <form id="attendance-form" class="space-y-4">
                             <div class="form-floating">
-                                <input type="date" class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="attendance-date" required>
+                                <input type="date" class="form-control" id="attendance-date" required>
                                 <label for="attendance-date">Attendance Date</label>
                             </div>
                             <table class="w-full table-auto mb-4">
@@ -184,13 +184,13 @@
                                     </tr>
                                 </thead>
                                 <tbody id="attendance-students-tbody">
-                                    </tbody>
+                                </tbody>
                             </table>
-                            <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">Save Attendance</button>
+                            <button type="submit" class="w-full btn-primary">Save Attendance</button>
                         </form>
-                        <p id="attendance-message" class="text-sm text-green-600 mt-4 hidden">Attendance recorded successfully!</p>
+                        <p id="attendance-message" class="text-sm text-green-600 message-animate mt-4 hidden"></p>
                     </div>
-                    <button class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 mb-4" onclick="refreshAttendance()">Refresh Attendance</button>
+                    <button class="btn-primary mb-4" onclick="refreshAttendance()">Refresh Attendance</button>
                     <div id="attendance-records" class="bg-white rounded-lg shadow-md p-6">
                         <h3 class="text-lg font-semibold mb-4">Recent Attendance Records</h3>
                         <table class="w-full table-auto">
@@ -202,36 +202,36 @@
                                 </tr>
                             </thead>
                             <tbody id="attendance-records-tbody">
-                                </tbody>
+                            </tbody>
                         </table>
                         <p id="no-attendance" class="text-gray-500 mt-4">No attendance records yet.</p>
                     </div>
                 </div>
 
-                <div id="grades-content" class="content-section hidden">
+                <div id="grades-content" class="content-section dashboard-initial-fade hidden">
                     <h2 class="text-2xl font-bold mb-4">Grades Management</h2>
                     <div class="bg-white rounded-lg shadow-md p-6 mb-6">
                         <h3 class="text-lg font-semibold mb-4">Enter Grades</h3>
                         <form id="grades-form" class="space-y-4">
                             <div class="form-floating">
-                                <select class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="grades-student" required>
+                                <select class="form-control form-select" id="grades-student" required>
                                     <option value="">Select Student</option>
                                     </select>
                                 <label for="grades-student">Student</label>
                             </div>
                             <div class="form-floating">
-                                <input type="text" class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="grades-subject" placeholder="Enter subject" required>
+                                <input type="text" class="form-control" id="grades-subject" placeholder=" " required>
                                 <label for="grades-subject">Subject</label>
                             </div>
                             <div class="form-floating">
-                                <input type="number" min="0" max="100" step="0.1" class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="grades-score" placeholder="Enter score (0-100)" required>
+                                <input type="number" min="0" max="100" step="0.1" class="form-control" id="grades-score" placeholder=" " required>
                                 <label for="grades-score">Score (0-100)</label>
                             </div>
-                            <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">Save Grade</button>
+                            <button type="submit" class="w-full btn-primary">Save Grade</button>
                         </form>
-                        <p id="grades-message" class="text-sm text-green-600 mt-4 hidden">Grade saved successfully!</p>
+                        <p id="grades-message" class="text-sm text-green-600 message-animate mt-4 hidden"></p>
                     </div>
-                    <button class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 mb-4" onclick="refreshGrades()">Refresh Grades</button>
+                    <button class="btn-primary mb-4" onclick="refreshGrades()">Refresh Grades</button>
                     <div id="grades-list" class="bg-white rounded-lg shadow-md p-6">
                         <h3 class="text-lg font-semibold mb-4">Grades Records</h3>
                         <table class="w-full table-auto">
@@ -244,40 +244,40 @@
                                 </tr>
                             </thead>
                             <tbody id="grades-tbody">
-                                </tbody>
+                            </tbody>
                         </table>
                         <p id="no-grades" class="text-gray-500 mt-4">No grades entered yet.</p>
                     </div>
                 </div>
 
-                <div id="fees-content" class="content-section hidden">
+                <div id="fees-content" class="content-section dashboard-initial-fade hidden">
                     <h2 class="text-2xl font-bold mb-4">Fee Management</h2>
                     <div class="bg-white rounded-lg shadow-md p-6 mb-6">
                         <h3 class="text-lg font-semibold mb-4">Record Payment</h3>
                         <form id="fees-form" class="space-y-4">
                             <div class="form-floating">
-                                <select class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="fees-student" required>
+                                <select class="form-control form-select" id="fees-student" required>
                                     <option value="">Select Student</option>
                                     </select>
                                 <label for="fees-student">Student</label>
                             </div>
                             <div class="form-floating">
-                                <input type="number" step="0.01" class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="fees-amount" placeholder="Enter payment amount" required>
+                                <input type="number" step="0.01" class="form-control" id="fees-amount" placeholder=" " required>
                                 <label for="fees-amount">Payment Amount</label>
                             </div>
                             <div class="form-floating">
-                                <input type="date" class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="fees-date" required>
+                                <input type="date" class="form-control" id="fees-date" required>
                                 <label for="fees-date">Payment Date</label>
                             </div>
                             <div class="form-floating">
-                                <input type="text" class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="fees-description" placeholder="Enter description (optional)">
+                                <input type="text" class="form-control" id="fees-description" placeholder=" ">
                                 <label for="fees-description">Description</label>
                             </div>
-                            <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">Record Payment</button>
+                            <button type="submit" class="w-full btn-primary">Record Payment</button>
                         </form>
-                        <p id="fees-message" class="text-sm text-green-600 mt-4 hidden">Payment recorded successfully!</p>
+                        <p id="fees-message" class="text-sm text-green-600 message-animate mt-4 hidden"></p>
                     </div>
-                    <button class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 mb-4" onclick="refreshFees()">Refresh Fees</button>
+                    <button class="btn-primary mb-4" onclick="refreshFees()">Refresh Fees</button>
                     <div id="fees-list" class="bg-white rounded-lg shadow-md p-6">
                         <h3 class="text-lg font-semibold mb-4">Payments Records</h3>
                         <table class="w-full table-auto">
@@ -291,23 +291,23 @@
                                 </tr>
                             </thead>
                             <tbody id="fees-tbody">
-                                </tbody>
+                            </tbody>
                         </table>
                         <p id="no-fees" class="text-gray-500 mt-4">No payments recorded yet.</p>
                     </div>
                 </div>
 
-                <div id="timetable-content" class="content-section">
+                <div id="timetable-content" class="content-section dashboard-initial-fade hidden">
                     <h2 class="text-2xl font-bold mb-4">Timetable Scheduling</h2>
                     <div class="bg-white rounded-lg shadow-md p-6 mb-6">
                         <h3 class="text-lg font-semibold mb-4">Add Course to Timetable</h3>
                         <form id="timetable-form" class="space-y-4">
                             <div class="form-floating">
-                                <input type="text" class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="course-name" placeholder="Enter course name" required>
+                                <input type="text" class="form-control" id="course-name" placeholder=" " required>
                                 <label for="course-name">Course Name</label>
                             </div>
                             <div class="form-floating">
-                                <select class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="course-day" required>
+                                <select class="form-control form-select" id="course-day" required>
                                     <option value="">Select Day</option>
                                     <option value="Monday">Monday</option>
                                     <option value="Tuesday">Tuesday</option>
@@ -320,25 +320,25 @@
                                 <label for="course-day">Day of the Week</label>
                             </div>
                             <div class="form-floating">
-                                <input type="time" class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="course-start" required>
+                                <input type="time" class="form-control" id="course-start" required>
                                 <label for="course-start">Start Time</label>
                             </div>
                             <div class="form-floating">
-                                <input type="time" class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="course-end" required>
+                                <input type="time" class="form-control" id="course-end" required>
                                 <label for="course-end">End Time</label>
                             </div>
                             <div class="form-floating">
-                                <input type="text" class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" id="course-professor" placeholder="Enter professor name" required>
+                                <input type="text" class="form-control" id="course-professor" placeholder=" " required>
                                 <label for="course-professor">Professor</label>
                             </div>
-                            <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">Add Course</button>
+                            <button type="submit" class="w-full btn-primary">Add Course</button>
                         </form>
-                        <p id="timetable-message" class="text-sm text-green-600 mt-4 hidden">Course added to timetable!</p>
+                        <p id="timetable-message" class="text-sm text-green-600 message-animate mt-4 hidden"></p>
                     </div>
                     <div id="timetable-view" class="bg-white rounded-lg shadow-md p-6">
                         <h3 class="text-lg font-semibold mb-4">Weekly Timetable</h3>
                         <div class="mb-4">
-                            <select id="timetable-day-filter" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                            <select id="timetable-day-filter" class="form-control form-select">
                                 <option value="">All Days</option>
                                 <option value="Monday">Monday</option>
                                 <option value="Tuesday">Tuesday</option>
@@ -360,7 +360,7 @@
                                 </tr>
                             </thead>
                             <tbody id="timetable-tbody">
-                                </tbody>
+                            </tbody>
                         </table>
                         <p id="no-timetable" class="text-gray-500 mt-4">No courses scheduled yet.</p>
                     </div>
@@ -369,578 +369,6 @@
         </div>
     </div>
 
-    <script>
-    // Global state variables, now managed on the backend
-    let students = [];
-    let attendanceRecords = [];
-    let grades = [];
-    let fees = [];
-    let timetable = [];
-    let currentUserRole = null;
-    let editingStudentId = null;
-
-    // --- Authentication and User State Management ---
-
-    document.getElementById('login-form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const role = document.getElementById('user-role').value;
-        const username = document.getElementById('username').value;
-        const password = document.getElementById('password').value;
-        const loginMessage = document.getElementById('login-message');
-
-        if (!username || !password || role === 'Select Role') {
-            loginMessage.textContent = 'Please fill in all fields.';
-            loginMessage.classList.remove('hidden');
-            return;
-        }
-
-        fetch('/login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username, password, role })
-        })
-        .then(response => {
-            if (!response.ok) {
-                return response.json().then(err => Promise.reject(err));
-            }
-            return response.json();
-        })
-        .then(data => {
-            currentUserRole = data.role;
-            document.getElementById('login-section').classList.add('hidden');
-            document.getElementById('dashboard').classList.remove('hidden');
-            loginMessage.classList.add('hidden');
-            loadDashboard();
-        })
-        .catch(error => {
-            loginMessage.textContent = error.message || 'Invalid credentials. Please try again.';
-            loginMessage.classList.remove('hidden');
-            console.error("Login failed:", error);
-        });
-    });
-
-    document.getElementById('logout-btn').addEventListener('click', function(e) {
-        e.preventDefault();
-        fetch('/logout')
-        .then(() => {
-            currentUserRole = null;
-            document.getElementById('dashboard').classList.add('hidden');
-            document.getElementById('login-section').classList.remove('hidden');
-        })
-        .catch(error => {
-            console.error("Logout failed:", error);
-        });
-    });
-
-    // --- Dashboard and Navigation Management ---
-
-    function loadDashboard() {
-        // Hide all content sections initially
-        document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
-
-        // Reset sidebar visibility based on role
-        document.getElementById('nav-students').style.display = 'none';
-        document.getElementById('nav-attendance').style.display = 'none';
-        document.getElementById('nav-grades').style.display = 'none';
-        document.getElementById('nav-fees').style.display = 'none';
-        document.getElementById('nav-timetable').style.display = 'none';
-
-        // Show modules based on user role
-        if (currentUserRole === 'admin' || currentUserRole === 'professor') {
-            document.getElementById('nav-students').style.display = 'block';
-            document.getElementById('nav-attendance').style.display = 'block';
-            document.getElementById('nav-grades').style.display = 'block';
-            document.getElementById('nav-fees').style.display = 'block';
-            document.getElementById('nav-timetable').style.display = 'block';
-        }
-        if (currentUserRole === 'student') {
-            document.getElementById('nav-timetable').style.display = 'block';
-            document.getElementById('nav-grades').style.display = 'block';
-            document.getElementById('nav-fees').style.display = 'block';
-        }
-        if (currentUserRole === 'parent') {
-            document.getElementById('nav-grades').style.display = 'block';
-            document.getElementById('nav-fees').style.display = 'block';
-        }
-
-        // Always show the dashboard overview
-        document.getElementById('dashboard-content').classList.remove('hidden');
-        updateDashboardCards();
-
-        // Load data for all sections
-        loadStudents();
-        loadAttendanceForm();
-        loadGradesForm();
-        loadFeesForm();
-        loadTimetable();
-    }
-
-    const navSections = ['dashboard', 'students', 'attendance', 'grades', 'fees', 'timetable'];
-    navSections.forEach(section => {
-        const navBtn = document.getElementById(`nav-${section}`);
-        if (navBtn) {
-            navBtn.addEventListener('click', function() {
-                document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
-                document.getElementById(`${section}-content`).classList.remove('hidden');
-            });
-        }
-    });
-
-    // --- Student Management ---
-
-    function loadStudents() {
-        fetch('/students')
-            .then(response => response.json())
-            .then(data => {
-                students = data;
-                const tbody = document.getElementById('students-tbody');
-                const noStudents = document.getElementById('no-students');
-                tbody.innerHTML = '';
-                if (students.length === 0) {
-                    noStudents.classList.remove('hidden');
-                    return;
-                }
-                noStudents.classList.add('hidden');
-                students.forEach(student => {
-                    const row = document.createElement('tr');
-                    row.innerHTML = `
-                        <td class="border px-4 py-2">${student.id}</td>
-                        <td class="border px-4 py-2">${student.name}</td>
-                        <td class="border px-4 py-2">${student.dob}</td>
-                        <td class="border px-4 py-2">${student.year}</td>
-                        <td class="border px-4 py-2">${student.major}</td>
-                        <td class="border px-4 py-2">${student.email}</td>
-                        <td class="border px-4 py-2">
-                            <button class="text-indigo-600 hover:underline mr-2" onclick="editStudent(${student.id})">Edit</button>
-                            <button class="text-red-600 hover:underline" onclick="deleteStudent(${student.id})">Delete</button>
-                        </td>
-                    `;
-                    tbody.appendChild(row);
-                });
-                updateDashboardCards();
-            });
-    }
-
-    document.getElementById('add-student-form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const student = {
-            name: document.getElementById('student-name').value,
-            dob: document.getElementById('student-dob').value,
-            year: document.getElementById('student-year').value,
-            major: document.getElementById('student-major').value,
-            email: document.getElementById('student-email').value,
-            phone: document.getElementById('student-phone').value
-        };
-
-        const method = editingStudentId ? 'PUT' : 'POST';
-        const url = editingStudentId ? `/students/${editingStudentId}` : '/students';
-
-        fetch(url, {
-            method: method,
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(student)
-        })
-        .then(response => response.json())
-        .then(data => {
-            console.log(data.message);
-            document.getElementById('add-student-form').reset();
-            document.getElementById('add-student-message').classList.remove('hidden');
-            setTimeout(() => document.getElementById('add-student-message').classList.add('hidden'), 3000);
-            loadStudents();
-            cancelEdit();
-        });
-    });
-
-    function editStudent(id) {
-        const student = students.find(s => s.id === id);
-        if (student) {
-            document.getElementById('student-name').value = student.name;
-            document.getElementById('student-dob').value = student.dob;
-            document.getElementById('student-year').value = student.year;
-            document.getElementById('student-major').value = student.major;
-            document.getElementById('student-email').value = student.email;
-            document.getElementById('student-phone').value = student.phone;
-            document.getElementById('form-title').textContent = 'Edit Student';
-            document.getElementById('submit-btn').textContent = 'Update Student';
-            document.getElementById('cancel-edit-btn').classList.remove('hidden');
-            editingStudentId = id;
-        }
-    }
-
-    function cancelEdit() {
-        document.getElementById('add-student-form').reset();
-        document.getElementById('form-title').textContent = 'Admit New Student';
-        document.getElementById('submit-btn').textContent = 'Admit Student';
-        document.getElementById('cancel-edit-btn').classList.add('hidden');
-        editingStudentId = null;
-    }
-
-    document.getElementById('cancel-edit-btn').addEventListener('click', cancelEdit);
-
-    function deleteStudent(id) {
-        fetch(`/students/${id}`, { method: 'DELETE' })
-            .then(response => response.json())
-            .then(data => {
-                console.log(data.message);
-                loadStudents();
-            });
-    }
-
-    function refreshStudents() {
-        loadStudents();
-    }
-
-    // --- Attendance Management ---
-
-    function loadAttendanceForm() {
-        fetch('/students')
-            .then(response => response.json())
-            .then(studentsData => {
-                const tbody = document.getElementById('attendance-students-tbody');
-                tbody.innerHTML = '';
-                studentsData.forEach(student => {
-                    const row = document.createElement('tr');
-                    row.innerHTML = `
-                        <td class="border px-4 py-2">${student.name}</td>
-                        <td class="border px-4 py-2">${student.year}</td>
-                        <td class="border px-4 py-2">
-                            <input type="checkbox" data-student-id="${student.id}" checked>
-                        </td>
-                    `;
-                    tbody.appendChild(row);
-                });
-                loadAttendanceRecords();
-            });
-    }
-
-    document.getElementById('attendance-form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const date = document.getElementById('attendance-date').value;
-        const records = [];
-        document.querySelectorAll('#attendance-students-tbody input[type="checkbox"]').forEach(checkbox => {
-            records.push({
-                student_id: checkbox.dataset.studentId,
-                status: checkbox.checked ? 'Present' : 'Absent',
-                date: date
-            });
-        });
-
-        fetch('/attendance', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ records })
-        })
-        .then(response => response.json())
-        .then(data => {
-            console.log(data.message);
-            document.getElementById('attendance-form').reset();
-            document.getElementById('attendance-message').classList.remove('hidden');
-            setTimeout(() => document.getElementById('attendance-message').classList.add('hidden'), 3000);
-            loadAttendanceRecords();
-        });
-    });
-
-    function loadAttendanceRecords() {
-        fetch('/attendance')
-            .then(response => response.json())
-            .then(data => {
-                attendanceRecords = data;
-                const tbody = document.getElementById('attendance-records-tbody');
-                const noAttendance = document.getElementById('no-attendance');
-                tbody.innerHTML = '';
-                if (attendanceRecords.length === 0) {
-                    noAttendance.classList.remove('hidden');
-                    return;
-                }
-                noAttendance.classList.add('hidden');
-                attendanceRecords.forEach(record => {
-                    const row = document.createElement('tr');
-                    row.innerHTML = `
-                        <td class="border px-4 py-2">${record.date}</td>
-                        <td class="border px-4 py-2">${record.student_name}</td>
-                        <td class="border px-4 py-2">${record.status}</td>
-                    `;
-                    tbody.appendChild(row);
-                });
-                updateDashboardCards();
-            });
-    }
-
-    function refreshAttendance() {
-        loadAttendanceRecords();
-    }
-
-    // --- Grades Management ---
-
-    function loadGradesForm() {
-        fetch('/students')
-            .then(response => response.json())
-            .then(studentsData => {
-                const select = document.getElementById('grades-student');
-                select.innerHTML = '<option value="">Select Student</option>';
-                studentsData.forEach(student => {
-                    const option = document.createElement('option');
-                    option.value = student.id;
-                    option.textContent = student.name;
-                    select.appendChild(option);
-                });
-                loadGradesRecords();
-            });
-    }
-
-    document.getElementById('grades-form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const grade = {
-            student_id: document.getElementById('grades-student').value,
-            subject: document.getElementById('grades-subject').value,
-            score: parseFloat(document.getElementById('grades-score').value)
-        };
-
-        fetch('/grades', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(grade)
-        })
-        .then(response => response.json())
-        .then(data => {
-            console.log(data.message);
-            document.getElementById('grades-form').reset();
-            document.getElementById('grades-message').classList.remove('hidden');
-            setTimeout(() => document.getElementById('grades-message').classList.add('hidden'), 3000);
-            loadGradesRecords();
-        });
-    });
-
-    function calculateGradeLetter(score) {
-        if (score >= 90) return 'A';
-        if (score >= 80) return 'B';
-        if (score >= 70) return 'C';
-        if (score >= 60) return 'D';
-        return 'F';
-    }
-
-    function loadGradesRecords() {
-        fetch('/grades')
-            .then(response => response.json())
-            .then(data => {
-                grades = data;
-                const tbody = document.getElementById('grades-tbody');
-                const noGrades = document.getElementById('no-grades');
-                tbody.innerHTML = '';
-                if (grades.length === 0) {
-                    noGrades.classList.remove('hidden');
-                    return;
-                }
-                noGrades.classList.add('hidden');
-                grades.forEach(grade => {
-                    const row = document.createElement('tr');
-                    row.innerHTML = `
-                        <td class="border px-4 py-2">${grade.student_name}</td>
-                        <td class="border px-4 py-2">${grade.subject}</td>
-                        <td class="border px-4 py-2">${grade.score}</td>
-                        <td class="border px-4 py-2">${calculateGradeLetter(grade.score)}</td>
-                    `;
-                    tbody.appendChild(row);
-                });
-                updateDashboardCards();
-            });
-    }
-
-    function refreshGrades() {
-        loadGradesForm();
-    }
-
-    // --- Fees Management ---
-
-    function loadFeesForm() {
-        fetch('/students')
-            .then(response => response.json())
-            .then(studentsData => {
-                const select = document.getElementById('fees-student');
-                select.innerHTML = '<option value="">Select Student</option>';
-                studentsData.forEach(student => {
-                    const option = document.createElement('option');
-                    option.value = student.id;
-                    option.textContent = student.name;
-                    select.appendChild(option);
-                });
-                loadFeesRecords();
-            });
-    }
-
-    document.getElementById('fees-form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const feeRecord = {
-            student_id: document.getElementById('fees-student').value,
-            amount: parseFloat(document.getElementById('fees-amount').value),
-            date: document.getElementById('fees-date').value,
-            description: document.getElementById('fees-description').value
-        };
-
-        fetch('/fees', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(feeRecord)
-        })
-        .then(response => response.json())
-        .then(data => {
-            console.log(data.message);
-            document.getElementById('fees-form').reset();
-            document.getElementById('fees-message').classList.remove('hidden');
-            setTimeout(() => document.getElementById('fees-message').classList.add('hidden'), 3000);
-            loadFeesRecords();
-        });
-    });
-
-    function loadFeesRecords() {
-        fetch('/fees')
-            .then(response => response.json())
-            .then(data => {
-                fees = data;
-                const tbody = document.getElementById('fees-tbody');
-                const noFees = document.getElementById('no-fees');
-                tbody.innerHTML = '';
-                if (fees.length === 0) {
-                    noFees.classList.remove('hidden');
-                    return;
-                }
-                noFees.classList.add('hidden');
-                
-                const studentBalances = {};
-                fees.forEach(fee => {
-                    if (!studentBalances[fee.student_id]) {
-                        studentBalances[fee.student_id] = { paid: 0, balance: 5000 };
-                    }
-                    studentBalances[fee.student_id].paid += fee.amount;
-                });
-
-                fees.forEach(fee => {
-                    const balance = studentBalances[fee.student_id].balance - studentBalances[fee.student_id].paid;
-                    const row = document.createElement('tr');
-                    row.innerHTML = `
-                        <td class="border px-4 py-2">${fee.student_name}</td>
-                        <td class="border px-4 py-2">$${fee.amount.toFixed(2)}</td>
-                        <td class="border px-4 py-2">${fee.date}</td>
-                        <td class="border px-4 py-2">${fee.description || 'N/A'}</td>
-                        <td class="border px-4 py-2">${balance >= 0 ? `$${balance.toFixed(2)}` : 'Overpaid'}</td>
-                    `;
-                    tbody.appendChild(row);
-                });
-                updateDashboardCards();
-            });
-    }
-
-    function refreshFees() {
-        loadFeesForm();
-    }
-
-    // --- Timetable Management ---
-
-    function loadTimetable() {
-        fetch('/timetable')
-            .then(response => response.json())
-            .then(data => {
-                timetable = data;
-                displayTimetable();
-            });
-    }
-
-    document.getElementById('timetable-form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const course = {
-            name: document.getElementById('course-name').value,
-            day: document.getElementById('course-day').value,
-            start_time: document.getElementById('course-start').value,
-            end_time: document.getElementById('course-end').value,
-            professor: document.getElementById('course-professor').value
-        };
-
-        fetch('/timetable', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(course)
-        })
-        .then(response => response.json())
-        .then(data => {
-            console.log(data.message);
-            document.getElementById('timetable-form').reset();
-            document.getElementById('timetable-message').classList.remove('hidden');
-            setTimeout(() => document.getElementById('timetable-message').classList.add('hidden'), 3000);
-            loadTimetable();
-        });
-    });
-
-    document.getElementById('timetable-day-filter').addEventListener('change', displayTimetable);
-
-    function displayTimetable() {
-        const tbody = document.getElementById('timetable-tbody');
-        const noTimetable = document.getElementById('no-timetable');
-        const filterDay = document.getElementById('timetable-day-filter').value;
-        tbody.innerHTML = '';
-
-        const filteredTimetable = filterDay ? timetable.filter(course => course.day === filterDay) : timetable;
-
-        if (filteredTimetable.length === 0) {
-            noTimetable.classList.remove('hidden');
-            return;
-        }
-        noTimetable.classList.add('hidden');
-        filteredTimetable.forEach(course => {
-            const row = document.createElement('tr');
-            row.innerHTML = `
-                <td class="border px-4 py-2">${course.name}</td>
-                <td class="border px-4 py-2">${course.day}</td>
-                <td class="border px-4 py-2">${course.start_time} - ${course.end_time}</td>
-                <td class="border px-4 py-2">${course.professor}</td>
-                <td class="border px-4 py-2">
-                    <button class="text-red-600 hover:underline" onclick="deleteCourse(${course.id})">Delete</button>
-                </td>
-            `;
-            tbody.appendChild(row);
-        });
-    }
-
-    function deleteCourse(id) {
-        fetch(`/timetable/${id}`, { method: 'DELETE' })
-            .then(response => response.json())
-            .then(data => {
-                console.log(data.message);
-                loadTimetable();
-            });
-    }
-
-    // --- Dashboard Overview ---
-
-    function updateDashboardCards() {
-        document.getElementById('total-students').textContent = students.length;
-
-        const presentRecords = attendanceRecords.filter(r => r.status === 'Present').length;
-        const totalRecords = attendanceRecords.length;
-        const avgAttendance = totalRecords > 0 ? Math.round((presentRecords / totalRecords) * 100) : 0;
-        document.getElementById('avg-attendance').textContent = `${avgAttendance}%`;
-
-        const totalGrades = grades.length;
-        if (totalGrades > 0) {
-            const avgScore = grades.reduce((sum, g) => sum + g.score, 0) / totalGrades;
-            document.getElementById('avg-grades').textContent = calculateGradeLetter(avgScore);
-        } else {
-            document.getElementById('avg-grades').textContent = 'N/A';
-        }
-
-        let totalPending = 0;
-        students.forEach(student => {
-            const studentFees = fees.filter(f => f.student_id == student.id);
-            const paid = studentFees.reduce((sum, f) => sum + f.amount, 0);
-            const balance = 5000 - paid;
-            totalPending += Math.max(0, balance);
-        });
-        document.getElementById('pending-fees').textContent = `$${totalPending.toFixed(2)}`;
-    }
-
-    document.addEventListener('DOMContentLoaded', function() {
-        // Initially, only the login section is shown.
-        // The loadDashboard() function will be called upon successful login.
-    });
-</script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>

@@ -1,0 +1,236 @@
+/* General Body & Background */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    overflow-x: hidden; /* Prevent horizontal scroll from animations */
+}
+
+/* Enhanced Gradient Background for Login and Dashboard Base */
+.bg-gradient-to-br {
+    background: linear-gradient(135deg, #e0e7ff, #c7d2fe, #a5b4fc, #818cf8);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Animations for the Login Page --- */
+
+/* Login Form Fade In (retained from previous) */
+.fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Logo Entrance Animation */
+.logo-entrance {
+    opacity: 0;
+    transform: scale(0.8);
+    animation: logoFadeInScale 1.2s ease-out 0.3s forwards; /* 0.3s delay */
+}
+@keyframes logoFadeInScale {
+    from { opacity: 0; transform: scale(0.8) translateY(-10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Form Input Focus Effect (Float Labels) */
+.form-floating {
+    position: relative;
+    margin-bottom: 1.5rem; /* Space between fields */
+}
+
+.form-control, .form-select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e0; /* light gray */
+    border-radius: 0.375rem; /* Tailwind's rounded-md */
+    background-color: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none; /* Remove default outline */
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #6366f1; /* indigo-500 */
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25); /* subtle glow */
+}
+
+.form-floating > label {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: #6b7280; /* gray-500 */
+    pointer-events: none; /* Allows clicks to pass through to the input */
+    transition: all 0.2s ease;
+    background-color: transparent;
+    padding: 0 4px; /* Space for label background */
+    z-index: 1;
+}
+
+/* When input is focused or has content, move label */
+.form-control:focus ~ label,
+.form-control:not(:placeholder-shown) ~ label,
+.form-select:focus ~ label,
+.form-select:not([value=""]) ~ label { /* For select elements */
+    top: 0;
+    font-size: 0.75rem; /* text-xs */
+    color: #4f46e5; /* indigo-700 */
+    transform: translateY(-50%); /* Adjust to sit above the border */
+    background-color: #fff; /* Match input background */
+    z-index: 2;
+}
+
+/* Specific styling for select to handle its initial state */
+.form-select:not([value=""]) {
+    padding-top: 18px; /* Give space for the label to float */
+    padding-bottom: 6px;
+}
+
+
+/* General Button Styles for Hover/Active */
+.btn-primary {
+    background-color: #4f46e5; /* indigo-600 */
+    color: white;
+    padding: 10px 15px;
+    border-radius: 0.375rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: #4338ca; /* indigo-700 */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background-color: #3730a3; /* indigo-800 */
+}
+
+/* Error/Success Message Animation */
+.message-animate {
+    animation: messageFadeIn 0.5s ease-out forwards;
+    padding: 8px 12px;
+    border-radius: 0.25rem;
+    margin-top: 1rem;
+}
+.message-animate.hidden {
+    animation: messageFadeOut 0.5s ease-in forwards;
+}
+
+@keyframes messageFadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes messageFadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-10px); }
+}
+.text-red-500 { color: #ef4444; background-color: #fee2e2; border: 1px solid #fca5a5; }
+.text-green-600 { color: #16a34a; background-color: #dcfce7; border: 1px solid #86efac; }
+
+
+/* --- Dashboard Specific Animations & Effects --- */
+
+/* Sidebar Navigation Hover */
+.nav-btn {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    position: relative; /* For the underline effect */
+    overflow: hidden; /* To hide the initial underline state */
+}
+
+.nav-btn::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #818cf8; /* A lighter indigo for accent */
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-out;
+}
+
+.nav-btn:hover {
+    background-color: #4a5568; /* gray-700 */
+    transform: translateX(5px); /* Subtle slide effect */
+}
+
+.nav-btn:hover::before {
+    transform: translateX(0);
+}
+
+/* Content Section Fade-in (when switching tabs) */
+.content-section {
+    animation: contentFadeIn 0.6s ease-out forwards;
+}
+@keyframes contentFadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Module Card Hover Effects with Glow */
+.module-card {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.module-card::before { /* For the subtle glow effect */
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(129, 140, 248, 0.15) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 0;
+}
+
+.module-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15), 0 0 0 4px rgba(99, 102, 241, 0.3); /* Enhanced shadow + indigo border glow */
+    z-index: 1; /* Bring to front on hover */
+}
+
+.module-card:hover::before {
+    opacity: 1;
+}
+
+/* Table Row Hover Highlight */
+#students-tbody tr,
+#attendance-records-tbody tr,
+#grades-tbody tr,
+#fees-tbody tr,
+#timetable-tbody tr {
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#students-tbody tr:hover,
+#attendance-records-tbody tr:hover,
+#grades-tbody tr:hover,
+#fees-tbody tr:hover,
+#timetable-tbody tr:hover {
+    background-color: #f0f4ff; /* light indigo background */
+    transform: translateX(3px); /* Subtle slide to the right */
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+}
+
+/* Global Fade-in for Dashboard Elements on initial load (applied by JS) */
+.dashboard-initial-fade {
+    opacity: 0;
+    transform: translateY(10px);
+}
